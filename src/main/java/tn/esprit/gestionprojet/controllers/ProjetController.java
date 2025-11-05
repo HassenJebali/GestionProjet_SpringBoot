@@ -2,6 +2,7 @@ package tn.esprit.gestionprojet.controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.gestionprojet.entities.Equipe;
 import tn.esprit.gestionprojet.entities.Projet;
 import tn.esprit.gestionprojet.services.IProjetService;
 import tn.esprit.gestionprojet.services.ProjetServiceImpl;
@@ -40,5 +41,26 @@ List<Projet> getAllProjet() {
     Projet getProjet(@PathVariable ("idProjet")long id) {
       return projetService.findProjectById(id);
 }
+
+//Examen
+@PutMapping("/Assign/{idP}/{idPD}")
+    Projet assignProjetDetailToProject(@PathVariable long idP, @PathVariable long idPD) {
+      return projetService.assignProjetDetailToProject(idP, idPD);
+}
+
+@PutMapping("/AssignPE/{idP}/{idE}")
+    Equipe assignProjetToEquipe(@PathVariable long idP, @PathVariable long idE) {
+      return projetService.assignProjetToEquipe(idP, idE);
+}
+
+    @PutMapping("/AssignPsE/{idE}")
+    Equipe assignProjetsToEquipe(@RequestParam List<Long> idP, @PathVariable long idE) {
+        return projetService.assignProjetsToEquipe(idP, idE);
+    }
+
+    @PostMapping("addPD/{idPD}")
+    public Projet addProjetAndAssignProjetDetail(@RequestBody Projet projet, @PathVariable("idPD") long idProjetDetail){
+      return projetService.addProjetAndAssignProjetDetail(projet, idProjetDetail);
+    }
 
 }
